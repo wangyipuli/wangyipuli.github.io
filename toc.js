@@ -71,3 +71,24 @@
   window.addEventListener('resize', schedule);
   update();
 })();
+
+/* Top bar on a phone: the page links scroll sideways. Keep the bar where the reader left it when
+   they move to another page, instead of snapping back to the left edge; on a first visit, make
+   sure the current page's link is in view. */
+(function () {
+  var bar = document.querySelector('.topbar .nav');
+  if (!bar) return;
+  var KEY = 'navScrollLeft', saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  var cur = bar.querySelector('[aria-current="page"]');
+  if (saved !== null) bar.scrollLeft = +saved;
+  if (cur) {
+    var b = bar.getBoundingClientRect(), c = cur.getBoundingClientRect();
+    if (c.left < b.left + 8 || c.right > b.right - 8) {
+      bar.scrollLeft += c.left - b.left - (b.width - c.width) / 2;
+    }
+  }
+  function keep() { try { sessionStorage.setItem(KEY, bar.scrollLeft); } catch (e) {} }
+  bar.addEventListener('scroll', keep, { passive: true });
+  window.addEventListener('pagehide', keep);
+})();
