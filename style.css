@@ -95,10 +95,11 @@ img,video{max-width:100%}
   font-family:var(--serif);font-size:1.8rem;font-weight:400;letter-spacing:-.01em;line-height:1.2;
   color:var(--ink);text-decoration:none;display:block;margin-bottom:8px;
 }
+/* The Chinese name is set in a Song (serif) face so it sits with the serif Latin name above it. */
 .sb-cn{
-  font-family:"Microsoft YaHei","\5FAE\8F6F\96C5\9ED1","PingFang SC","Hiragino Sans GB",sans-serif;
-  font-size:1.05rem;font-weight:400;color:var(--quiet);
-  letter-spacing:0;margin-bottom:10px;
+  font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  font-size:1.12rem;font-weight:400;color:var(--quiet);
+  letter-spacing:.02em;margin-bottom:10px;
 }
 .sb-role{font-family:var(--serif);font-style:italic;font-size:1rem;line-height:1.6;color:var(--quiet);margin-bottom:22px}
 .sb-role strong{font-family:var(--font);font-style:normal;font-size:.9rem;color:var(--moss-bright);font-weight:700}
