@@ -95,9 +95,16 @@ img,video{max-width:100%}
   font-family:var(--serif);font-size:1.8rem;font-weight:400;letter-spacing:-.01em;line-height:1.2;
   color:var(--ink);text-decoration:none;display:block;margin-bottom:8px;
 }
-/* The Chinese name is set in a Song (serif) face so it sits with the serif Latin name above it. */
+/* The Chinese name is set in a Song (serif) face so it sits with the serif Latin name above it.
+   Phones rarely carry one, so the four characters of the name are shipped with the site:
+   a subset of Noto Serif SC (SIL Open Font License). */
+@font-face{
+  font-family:"Name CN";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/name-cn.woff2") format("woff2");
+  unicode-range:U+674E,U+738B,U+8F76,U+6734;
+}
 .sb-cn{
-  font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  font-family:"Name CN","Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
   font-size:1.12rem;font-weight:400;color:var(--quiet);
   letter-spacing:.02em;margin-bottom:10px;
 }
