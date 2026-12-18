@@ -6,7 +6,28 @@
   var ticking = false;
   var pinned = -1;                       // set by a click, cleared when the reader scrolls by hand
 
+  /* On a phone the contents are a bar under the top bar (see style.css): this button shows the
+     section in view and opens the list. On a wide screen it is hidden and the list is always open. */
+  var nav = document.querySelector('.toc'), btn = null, curLabel = null;
+  function open(on) {
+    nav.classList.toggle('is-open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (nav && links.length) {
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'toc-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="toc-k">On this page</span><span class="toc-cur"></span>' +
+      '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>';
+    curLabel = btn.querySelector('.toc-cur');
+    nav.insertBefore(btn, nav.firstChild);
+    btn.addEventListener('click', function () { open(!nav.classList.contains('is-open')); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  }
+
   function mark(cur) {
+    if (curLabel) curLabel.textContent = links[cur] ? links[cur].textContent : '';
     links.forEach(function (a, i) {
       a.classList.toggle('is-active', i === cur);
       if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
@@ -15,7 +36,7 @@
   function update() {
     ticking = false;
     if (pinned >= 0) { mark(pinned); return; }
-    var cur = 0;
+    var cur = -1;                        // above the first section nothing is lit
     targets.forEach(function (t, i) {
       if (t && t.getBoundingClientRect().top <= 120) cur = i;
     });
@@ -37,7 +58,7 @@
      the clicked section at the top and the bottom rule would hand the highlight to the
      last item. Keep the clicked item lit until the reader scrolls on their own. */
   links.forEach(function (a, i) {
-    a.addEventListener('click', function () { pinned = i; mark(i); });
+    a.addEventListener('click', function () { pinned = i; mark(i); if (btn) open(false); });
   });
   ['wheel', 'touchmove'].forEach(function (ev) {
     window.addEventListener(ev, function () { pinned = -1; }, { passive: true });

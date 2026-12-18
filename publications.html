@@ -15,6 +15,9 @@
   .cite{position:relative;padding:0 0 11px 32px;font-size:.95rem;line-height:1.72;color:var(--body)}
   .cite:last-child{padding-bottom:0}
   .cite::before{counter-increment:cite;content:counter(cite) ".";position:absolute;left:0;top:0;width:24px;font-size:.88rem;color:var(--faint)}
+  /* Work not yet published is listed without a number. */
+  .cites--plain .cite{padding-left:0}
+  .cites--plain .cite::before{content:none}
   .cite .me{font-weight:700;color:var(--ink)}
   .cite .jrnl{font-weight:700;font-style:italic}
   .cite .yr{font-weight:400}
@@ -22,10 +25,18 @@
   .cite a:hover{border-bottom-color:var(--moss)}
   .cite .flag{font-size:.82rem;font-style:italic;color:var(--faint)}
   @media(max-width:600px){.cite{padding-left:24px}}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-  .stat{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:20px 14px;text-align:center}
-  .stat b{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:400;color:var(--moss);line-height:1.05}
-  .stat span{display:block;margin-top:7px;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--quiet);line-height:1.35}
+  /* One strip, the figures separated by hairlines. */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:18px 0}
+  .stat{padding:2px 8px;text-align:center}
+  .stat+.stat{border-left:1px solid var(--rule)}
+  .stat b{display:block;font-family:var(--serif);font-size:2rem;font-weight:400;color:var(--moss);line-height:1.05}
+  .stat span{display:block;margin-top:6px;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--quiet);line-height:1.35}
+  @media(max-width:600px){
+    .stats{padding:14px 0}
+    .stat{padding:2px 3px}
+    .stat b{font-size:1.6rem}
+    .stat span{font-size:.56rem;letter-spacing:.02em}
+  }
   .stats-note{margin:10px 8px 18px;font-size:.84rem;color:var(--faint)}
   .stats-note a{color:var(--moss)}
   .item{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding:15px 0}
@@ -77,10 +88,8 @@
 
   <nav class="toc" aria-label="On this page">
     <div class="toc-label">On this page</div>
-    <a href="#overview">Overview</a>
     <a href="#journal">Journal articles</a>
     <a href="#conference-papers">Conference papers</a>
-    <a href="#preprints">Preprints</a>
     <a href="#presentations">Conference presentations</a>
     <a href="#ip">Intellectual property</a>
   </nav>
@@ -99,9 +108,8 @@
   <div class="stats">
     <div class="stat"><b>7</b><span>Peer-reviewed articles</span></div>
     <div class="stat"><b>3</b><span>First author</span></div>
-    <div class="stat"><b>3</b><span>Conference presentations</span></div>
     <div class="stat"><b>42</b><span>Citations</span></div>
-    <div class="stat"><b>4</b><span>h-index</span></div>
+    <div class="stat"><b>3</b><span>Conference presentations</span></div>
   </div>
   <p class="stats-note">Citation figures from <a href="https://scholar.google.com/citations?user=nMaoGwwAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
@@ -110,6 +118,13 @@
       <h2>Journal Articles</h2>
       <span class="note">newest first</span>
     </div>
+
+    <h3 class="sub-head">Under review</h3>
+    <ul class="cites cites--plain">
+      <li class="cite">
+        <span class="me">Li, W.</span>, Yao, Z., Cui, Y., et al. An hourly evapotranspiration remote sensing model based on Transformer encoder.
+      </li>
+    </ul>
 
     <h3 class="sub-head">As first author</h3>
     <ol class="cites">
@@ -145,11 +160,6 @@
   <section class="band" id="conference-papers">
     <div class="band-head"><h2>Conference Papers</h2></div>
     <p class="empty">No conference papers yet &mdash; conference talks and posters are listed below.</p>
-  </section>
-
-  <section class="band" id="preprints">
-    <div class="band-head"><h2>Preprints and Work in Progress</h2></div>
-    <p class="empty">Nothing under review at the moment.</p>
   </section>
 
   <section class="band" id="presentations">

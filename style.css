@@ -201,6 +201,8 @@ img,video{max-width:100%}
 .toc a:hover{color:var(--moss)}
 .toc a.is-active{color:var(--moss);font-weight:700;background:var(--moss-wash)}
 .shell [id]{scroll-margin-top:84px}
+/* The phone-only button that opens the contents; see the responsive rules. */
+.toc-toggle{display:none}
 
 /* ── Footer ── */
 .colophon{
@@ -234,13 +236,33 @@ img,video{max-width:100%}
 
 /* ══ Responsive ══ */
 @media(max-width:980px){
-  .toc{flex-direction:row;flex-wrap:wrap;gap:6px;margin:14px 0 0;flex:1 1 100%}
+  /* The in-page contents become a bar pinned under the top bar: it names the section in view
+     and opens into the full list when tapped (the button is added by toc.js). */
+  :root{--bar:56px;--tocbar:42px}
+  .toc{
+    position:fixed;top:var(--bar);left:0;right:0;z-index:55;display:block;margin:0;
+    max-height:calc(100vh - var(--bar));overflow-y:auto;overscroll-behavior:contain;
+    background:rgba(255,255,255,.9);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+    border-bottom:1px solid rgba(16,24,22,.08);
+  }
+  .toc.is-open{background:#fff;box-shadow:0 14px 30px rgba(16,24,22,.12)}
   .toc-label{display:none}
-  .toc a{border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:.82rem}
-  .toc a.is-active{border-color:var(--moss)}
-  .toc a.toc-sub{padding-left:12px;font-size:.82rem}
+  .toc-toggle{
+    display:flex;align-items:center;gap:10px;width:100%;height:var(--tocbar);padding:0 18px;
+    font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;text-align:left;
+  }
+  .toc-k{flex:none;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .toc-cur{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem;font-weight:600;color:var(--moss)}
+  .toc-toggle svg{flex:none;width:12px;height:12px;fill:none;stroke:var(--quiet);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+  .toc.is-open .toc-toggle svg{transform:rotate(180deg)}
+  .toc a{display:none;margin:0 10px;padding:10px 12px;font-size:.92rem}
+  .toc a.toc-sub{padding-left:28px;font-size:.88rem}
+  .toc.is-open a{display:block}
+  .toc.is-open a:last-child{margin-bottom:10px}
+  .shell [id]{scroll-margin-top:calc(var(--bar) + var(--tocbar) + 14px)}
 
-  .page{display:block;padding-top:var(--bar)}
+  .page{display:block;padding-top:calc(var(--bar) + var(--tocbar) + 1px)}
   .topbar .nav{padding:0 14px}
   .nav a{padding:7px 11px;font-size:.86rem}
   .nav a.brand{padding:0;margin-right:8px}

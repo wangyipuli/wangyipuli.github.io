@@ -36,16 +36,19 @@
   .theme-body{padding:28px 34px 30px}
   .theme.is-collapsed .theme-body{display:none}
   @media(max-width:980px){.theme-bar{left:20px;right:20px;bottom:16px}.theme-body{padding:22px 20px}}
-  /* On a phone the title would cover the picture, so it drops onto a dark strip below it. */
+  /* On a phone the banner stays a picture with the title on it: the picture is cropped taller,
+     the fade is deepened, and the collapse button shrinks to its arrow. */
   @media(max-width:700px){
-    .theme-img{min-height:0}
-    .theme .band-head::after{display:none}
-    .theme-bar{position:static;padding:16px 20px 18px;flex-direction:column;align-items:flex-start;gap:14px}
-    .theme .band-head h2{text-shadow:none}
+    .theme-img{min-height:220px}
+    .theme .band-head::after{background:linear-gradient(to top,rgba(5,18,15,.94) 0%,rgba(5,18,15,.74) 30%,rgba(5,18,15,0) 68%)}
+    .theme-bar{gap:12px}
+    .theme-eyebrow{font-size:.72rem;margin-bottom:6px}
+    .theme-toggle{width:36px;height:36px;padding:0;justify-content:center}
+    .theme-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   }
   .topic h3{display:flex;align-items:baseline;gap:12px}
   .topic h3::before{counter-increment:focus;content:counter(focus,decimal-leading-zero);flex:none;font-family:var(--font);font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--moss-bright)}
-  @media(max-width:600px){.theme .band-head h2{font-size:1.6rem}}
+  @media(max-width:600px){.theme .band-head h2{font-size:1.4rem}}
   .topic{padding-bottom:26px}
   .topic:last-child{padding-bottom:0}
   .topic+.topic{border-top:1px solid var(--rule);padding-top:26px}
@@ -119,7 +122,6 @@
 
   <nav class="toc" aria-label="On this page">
     <div class="toc-label">On this page</div>
-    <a href="#overview">Overview</a>
     <a href="#land-et">Evapotranspiration: from site to satellite</a>
     <a class="toc-sub" href="#ec-post">Eddy covariance data post-processing</a>
     <a class="toc-sub" href="#et-hourly">Global hourly ET estimation</a>
@@ -186,7 +188,7 @@
         <span class="key">global mapping</span>
       </div>
       <figure>
-        <video src="videos/et_diurnal_cycle.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <video src="videos/et_diurnal_cycle.mp4?v=2" autoplay loop muted playsinline preload="metadata"></video>
         <figcaption>Mean diurnal cycle of global evapotranspiration (latent heat flux) in 2019, from this study and from ERA5-Land, with land means over East and Southeast Asia and North America.</figcaption>
       </figure>
     </article>
