@@ -100,7 +100,7 @@ img,video{max-width:100%}
    a subset of Noto Serif SC (SIL Open Font License). */
 @font-face{
   font-family:"Name CN";font-style:normal;font-weight:400;font-display:swap;
-  src:url("fonts/name-cn.woff2") format("woff2");
+  src:url("../fonts/name-cn.woff2") format("woff2");
   unicode-range:U+674E,U+738B,U+8F76,U+6734;
 }
 .sb-cn{
