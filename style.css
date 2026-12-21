@@ -278,19 +278,33 @@ img,video{max-width:100%}
   .sidebar{
     position:static;left:auto;width:100%;height:auto;
     border-radius:0;box-shadow:none;border-bottom:1px solid var(--rule);
-    flex-direction:row;flex-wrap:wrap;align-items:center;
-    gap:0 20px;padding:22px;overflow:visible;
+    overflow:visible;
+    /* Tablet: the portrait on the left, the name, role and links stacked beside it. */
+    display:grid;grid-template-columns:auto minmax(0,1fr);
+    column-gap:26px;align-items:center;padding:26px 30px;
   }
-  .portrait{width:92px;flex:0 0 92px;margin-bottom:0}
-  .sb-name{margin-bottom:2px}
-  .sb-role{margin-bottom:0;flex:1 1 100%}
-  .icons{margin:14px 0 0;flex:1 1 100%}
+  .portrait{width:132px;grid-row:1 / span 4;align-self:center;margin-bottom:0}
+  .sb-name{font-size:1.7rem;margin-bottom:2px}
+  .sb-cn{margin-bottom:6px}
+  .sb-role{margin-bottom:0;line-height:1.5}
+  .icons{margin:14px 0 0;gap:8px}
+  .icons a{width:38px;height:38px;flex-basis:38px}
+  .icons svg{width:18px;height:18px}
   .sb-foot{display:none}
   .shell{grid-column:auto;padding:16px 14px 64px}
   .band{padding:22px 20px}
   .pagehead{padding:14px 6px 16px}
 }
 @media(max-width:600px){
+  /* Phone: one centred column: portrait, name, role, then the row of links. */
+  .sidebar{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:26px 20px 24px}
+  .portrait{width:112px;grid-row:auto;margin-bottom:14px}
+  .sb-name{font-size:1.65rem;margin-bottom:2px}
+  .sb-cn{font-size:1.05rem;margin-bottom:8px}
+  .icons{justify-content:center;margin-top:16px;gap:10px}
+  .icons a{width:40px;height:40px;flex-basis:40px}
+  /* The narrowest phones: keep the six links on one row. */
+  @media(max-width:350px){.icons{gap:6px}}
   .record--logo{grid-template-columns:52px minmax(0,1fr);gap:0 14px}
   .record-logo{width:52px;height:52px;padding:6px;border-radius:8px}
   .record-notes dl{grid-template-columns:1fr;gap:2px}
