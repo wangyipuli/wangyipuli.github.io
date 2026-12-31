@@ -291,6 +291,10 @@ img,video{max-width:100%}
   .icons a{width:38px;height:38px;flex-basis:38px}
   .icons svg{width:18px;height:18px}
   .sb-foot{display:none}
+  /* Only About (body.is-about) shows the profile block here. On the other pages the sidebar
+     collapses to nothing; the contents bar inside it is fixed, so it stays. */
+  body:not(.is-about) .sidebar{padding:0;border-bottom:0}
+  body:not(.is-about) .sidebar > :not(.toc){display:none}
   .shell{grid-column:auto;padding:16px 14px 64px}
   .band{padding:22px 20px}
   .pagehead{padding:14px 6px 16px}
