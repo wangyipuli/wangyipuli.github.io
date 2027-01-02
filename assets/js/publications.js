@@ -20,14 +20,15 @@
     item,
     year: item.querySelector('time')?.textContent || 'Under review',
     journal: item.querySelector('.jrnl')?.textContent,
-    topics: item.querySelector('.topics').textContent.split(' · '),
+    // Manuscripts under review list no topics.
+    topics: item.querySelector('.topics')?.textContent.split(' · ') || [],
     text: [item.dataset.role.split(' ').map(role => roleNames[role]).join(' '), item.textContent,
       item.querySelector('a[href*="doi.org"]')?.href].join(' ').toLowerCase()
   }));
 
   // Each topic becomes a legend entry: a colour swatch (style.css) and a shortcut to its filter.
   for (const paper of papers) {
-    paper.item.querySelector('.topics').replaceChildren(...paper.topics.map(name => {
+    paper.item.querySelector('.topics')?.replaceChildren(...paper.topics.map(name => {
       const entry = document.createElement('button');
       entry.type = 'button';
       entry.className = 'tp';
