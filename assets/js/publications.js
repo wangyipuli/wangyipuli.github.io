@@ -25,6 +25,23 @@
       item.querySelector('a[href*="doi.org"]')?.href].join(' ').toLowerCase()
   }));
 
+  // Each topic becomes a legend entry: a colour swatch (style.css) and a shortcut to its filter.
+  for (const paper of papers) {
+    paper.item.querySelector('.topics').replaceChildren(...paper.topics.map(name => {
+      const entry = document.createElement('button');
+      entry.type = 'button';
+      entry.className = 'tp';
+      entry.dataset.t = name.toLowerCase().replace(/\s+/g, '-');
+      entry.textContent = name;
+      entry.title = 'Show articles on ' + name.toLowerCase();
+      entry.addEventListener('click', () => {
+        topic.value = topic.value === name ? '' : name;
+        update();
+      });
+      return entry;
+    }));
+  }
+
   const published = papers.filter(p => p.journal);
   document.querySelector('[data-count="published"]').textContent = published.length;
   document.querySelector('[data-count="lead"]').textContent = published.filter(p => roleFilter(p.item) === 'lead').length;
@@ -110,6 +127,9 @@
         {opacity: .65, transform: 'translateY(4px)'},
         {opacity: 1, transform: 'translateY(0)'}
       ], {duration: 175, easing: 'ease-out'});
+    }
+    for (const entry of list.querySelectorAll('.tp')) {
+      entry.setAttribute('aria-pressed', String(entry.textContent === topic.value));
     }
     const active = !!(query.value || year.value || journal.value || topic.value || authorship.value);
     form.querySelector('button').disabled = !active;

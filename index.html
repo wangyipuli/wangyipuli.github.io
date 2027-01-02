@@ -7,7 +7,13 @@
 <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#F3F5F4">
+<meta name="theme-color" content="#FFFFFF">
+<script>
+/* Set the appearance before the page paints: the saved choice, else the system setting. */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})();
+</script>
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/toc.js" defer></script>
 <script>
@@ -34,10 +40,10 @@ catch (e) { document.documentElement.classList.add('intro'); }
   .hero-over{position:absolute;left:38px;right:38px;bottom:32px;left:4cqw;right:4cqw;bottom:3.6cqw}
   .hero-eyebrow{display:flex;align-items:center;gap:12px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#A8E6D2;margin-bottom:12px}
   .hero-eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
-  .hero h1{font-family:var(--serif);font-weight:400;color:#fff;letter-spacing:-.02em;line-height:1.08;
+  .hero h1{font-family:var(--font);font-weight:600;color:#fff;letter-spacing:-.04em;line-height:1.08;
            font-size:2.6rem;font-size:clamp(1.55rem,4.9cqw,3.2rem);text-shadow:0 2px 24px rgba(0,0,0,.45);max-width:16em}
   .hero-lead{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 34px 30px;margin-top:18px}
-  .hero-lead p{font-family:var(--serif);font-size:1.16rem;line-height:1.7;color:var(--body)}
+  .hero-lead p{font-size:1.06rem;line-height:1.7;color:var(--body)}
   .hero-lead p+p{margin-top:.8em}
   @container (max-width:560px){
     .hero-img{aspect-ratio:4/3}
@@ -59,7 +65,7 @@ catch (e) { document.documentElement.classList.add('intro'); }
   .intro-copy{position:relative;z-index:1;padding:0 24px;opacity:0;animation:intro-rise 1s ease 1s forwards}
   .intro-mark{display:block;height:92px;width:auto;margin:0 auto 26px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
   .intro-copy small{display:block;font-size:.78rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#A8E6D2;margin-bottom:18px}
-  .intro-copy strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5.4vw,4rem);line-height:1.12;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+  .intro-copy strong{display:block;font-weight:600;font-size:clamp(1.9rem,5vw,3.7rem);line-height:1.1;letter-spacing:-.045em;text-shadow:0 2px 30px rgba(0,0,0,.5)}
   .intro-enter{
     margin-top:38px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;
     font:inherit;font-size:.95rem;font-weight:600;color:#fff;
@@ -87,7 +93,7 @@ catch (e) { document.documentElement.classList.add('intro'); }
     font-size:.88rem;font-weight:700;color:var(--moss);text-decoration:none;
     transition:background .15s ease,color .15s ease;
   }
-  .more-btn:hover{background:var(--moss);color:#fff}
+  .more-btn:hover{background:var(--moss);color:var(--on-moss)}
   .more-btn span{transition:transform .15s ease}
   .more-btn:hover span{transform:translateX(3px)}
   .deflist{list-style:none}
@@ -132,7 +138,7 @@ catch (e) { document.documentElement.classList.add('intro'); }
 
 <header class="topbar">
   <nav class="nav">
-    <a class="brand" href="index.html" aria-label="Wangyipu Li &ndash; home"><img src="assets/images/brand/logo.webp" alt="Wangyipu Li" width="537" height="144"></a>
+    <a class="brand" href="index.html" aria-label="Wangyipu Li &ndash; home"><img class="logo-light" src="assets/images/brand/logo.webp" alt="Wangyipu Li" width="537" height="144"><img class="logo-dark" src="assets/images/brand/logo-dark.webp" alt="Wangyipu Li" width="537" height="144"></a>
     <a href="index.html" aria-current="page">About</a>
     <a href="research.html">Research</a>
     <a href="publications.html">Publications</a>

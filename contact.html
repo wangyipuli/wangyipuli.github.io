@@ -7,14 +7,20 @@
 <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#F3F5F4">
+<meta name="theme-color" content="#FFFFFF">
+<script>
+/* Set the appearance before the page paints: the saved choice, else the system setting. */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})();
+</script>
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/toc.js" defer></script>
 <style>
   .ct-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px}
   .ct-card{border:1px solid var(--rule);border-radius:14px;background:var(--canvas);padding:20px 24px}
   .ct-label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
-  .ct-email{display:block;width:fit-content;font-size:1.1rem;font-weight:700;color:var(--moss);text-decoration:none;border-bottom:1px solid rgba(31,82,69,.3);word-break:break-all}
+  .ct-email{display:block;width:fit-content;font-size:1.1rem;font-weight:700;color:var(--moss);text-decoration:none;border-bottom:1px solid var(--underline);word-break:break-all}
   .ct-email + .ct-email{margin-top:10px}
   .ct-email:hover{border-bottom-color:var(--moss)}
   .ct-addr{font-style:normal;font-size:1rem;line-height:1.6;color:var(--body)}
@@ -34,7 +40,7 @@
   }
   .ct-map iframe{display:block;width:100%;height:100%;border:0}
   .ct-open{margin-top:10px;font-size:.88rem}
-  .ct-open a{color:var(--moss);text-decoration:none;border-bottom:1px solid rgba(31,82,69,.3)}
+  .ct-open a{color:var(--moss);text-decoration:none;border-bottom:1px solid var(--underline)}
   .ct-open a:hover{border-bottom-color:var(--moss)}
   @media(max-width:760px){
     .ct-media{grid-template-columns:1fr}
@@ -43,30 +49,31 @@
   .hm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:16px}
   .hm-lead{font-size:.92rem;color:var(--quiet);max-width:46em}
   .hm-figure{text-align:right;line-height:1.15;white-space:nowrap}
-  .hm-figure b{display:block;font-family:var(--serif);font-size:2.4rem;font-weight:400;color:var(--moss)}
+  .hm-figure b{display:block;font-size:2.2rem;font-weight:600;letter-spacing:-.04em;color:var(--moss)}
   .hm-figure span{font-size:.78rem;color:var(--faint)}
 
-  .hm-card{position:relative;border:1px solid var(--rule);border-radius:14px;background:#FBFCFC;padding:10px}
+  .hm-card{position:relative;border:1px solid var(--rule);border-radius:14px;background:var(--hm-card,#FBFCFC);padding:10px}
   #heatmap{width:100%}
   #heatmap svg{display:block;width:100%;height:auto}
-  .hm-sphere{fill:#F4F7F8}
-  .hm-grat{fill:none;stroke:#E2E8EA;stroke-width:.5}
-  .hm-country{stroke:#FBFCFC;stroke-width:.5;transition:fill .15s ease}
-  .hm-country:hover{stroke:#1F5245;stroke-width:1}
+  .hm-sphere{fill:var(--hm-sea,#F4F7F8)}
+  .hm-grat{fill:none;stroke:var(--hm-grat,#E2E8EA);stroke-width:.5}
+  .hm-country{stroke:var(--hm-card,#FBFCFC);stroke-width:.5;transition:fill .15s ease}
+  .hm-country:hover{stroke:var(--moss);stroke-width:1}
   .hm-tip{
     position:fixed;z-index:60;pointer-events:none;
-    background:var(--ink);color:#fff;font-size:.78rem;line-height:1.4;
+    background:var(--ink);color:var(--paper);font-size:.78rem;line-height:1.4;
     padding:5px 9px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .12s
   }
 
   .hm-legend{
     position:absolute;right:18px;bottom:18px;
-    background:#fff;border:1px solid var(--rule);border-radius:8px;
+    background:var(--paper);border:1px solid var(--rule);border-radius:8px;
     padding:10px 12px;box-shadow:0 2px 10px -6px rgba(20,24,28,.3);
   }
   .hm-legend-t{font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--quiet);margin-bottom:6px}
   .hm-legend-row{display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--faint)}
-  .hm-legend-bar{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#DCEAE5,#1F5245)}
+  .hm-legend-bar{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--hm-lo,#DCEAE5),var(--hm-hi,#1F5245))}
+  :root[data-theme="dark"]{--hm-card:#111a17;--hm-sea:#0d1412;--hm-grat:#1c2824;--hm-lo:#1f4238;--hm-hi:#8fe6cd}
 
   .hm-note{margin-top:14px;font-size:.82rem;line-height:1.6;color:var(--faint)}
   .hm-note a{color:var(--moss)}
@@ -87,7 +94,7 @@
 
 <header class="topbar">
   <nav class="nav">
-    <a class="brand" href="index.html" aria-label="Wangyipu Li &ndash; home"><img src="assets/images/brand/logo.webp" alt="Wangyipu Li" width="537" height="144"></a>
+    <a class="brand" href="index.html" aria-label="Wangyipu Li &ndash; home"><img class="logo-light" src="assets/images/brand/logo.webp" alt="Wangyipu Li" width="537" height="144"><img class="logo-dark" src="assets/images/brand/logo-dark.webp" alt="Wangyipu Li" width="537" height="144"></a>
     <a href="index.html">About</a>
     <a href="research.html">Research</a>
     <a href="publications.html">Publications</a>
@@ -239,7 +246,14 @@
       var proj = d3.geoEqualEarth().fitExtent([[PAD, PAD], [W - PAD, H - PAD]], { type: 'Sphere' });
       var path = d3.geoPath(proj);
 
-      var LO = [223, 235, 231], HI = [31, 82, 69];
+      /* The ramp runs light-to-dark on a light page and dark-to-light on a dark one. */
+      var dark = document.documentElement.dataset.theme === 'dark';
+      var LO = dark ? [31, 66, 56] : [223, 235, 231], HI = dark ? [143, 230, 205] : [31, 82, 69];
+      var NONE = dark ? '#18221f' : '#E7EAEC';
+      if (dark) {
+        var lead = document.querySelector('.hm-lead');
+        if (lead) lead.textContent = lead.textContent.replace('darker', 'brighter');
+      }
       function shade(v) {
         var t = max > 0 ? Math.pow(v / max, 0.6) : 1;
         return 'rgb(' + LO.map(function (c, i) { return Math.round(c + (HI[i] - c) * t); }).join(',') + ')';
@@ -255,7 +269,7 @@
         var n = (a2 && counts[a2]) || 0;
         var d = path(f);
         if (!d) return;
-        svg.push('<path class="hm-country" d="' + d + '" fill="' + (n ? shade(n) : '#E7EAEC') + '"' +
+        svg.push('<path class="hm-country" d="' + d + '" fill="' + (n ? shade(n) : NONE) + '"' +
                  ' data-name="' + (f.properties.name || '') + '" data-n="' + n + '"/>');
       });
       svg.push('</svg>');

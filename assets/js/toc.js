@@ -94,3 +94,47 @@
   bar.addEventListener('scroll', keep, { passive: true });
   window.addEventListener('pagehide', keep);
 })();
+
+/* Page-to-page transitions (see @view-transition in style.css) are skipped by the browser when
+   the tab is hidden or the page is already shown; that is expected, so don't report it as an error. */
+window.addEventListener('pagereveal', function (e) {
+  if (!e.viewTransition) return;
+  e.viewTransition.ready.catch(function () {});
+  e.viewTransition.finished.catch(function () {});
+});
+
+/* Light / dark switch. The <head> script has already set data-theme; this adds the button to the
+   top bar, remembers the reader's choice, and follows the system setting until they make one. */
+(function () {
+  var root = document.documentElement, bar = document.querySelector('.topbar .nav');
+  if (!bar) return;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'mode-switch';
+  btn.innerHTML =
+    '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' +
+    '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>' +
+    '<path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+  function show(theme) {
+    root.dataset.theme = theme;
+    var next = theme === 'dark' ? 'light' : 'dark';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' appearance');
+    btn.title = 'Switch to ' + next + ' appearance';
+    if (meta) meta.content = theme === 'dark' ? '#0D1412' : '#FFFFFF';
+  }
+  function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+  btn.addEventListener('click', function () {
+    var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+    show(theme);
+    /* The research chart and the visitor map are drawn by script in the colours of the moment. */
+    if (document.querySelector('.wf, .hm-card')) location.reload();
+  });
+  if (window.matchMedia) {
+    var system = window.matchMedia('(prefers-color-scheme: dark)');
+    var follow = function () { if (!saved()) show(system.matches ? 'dark' : 'light'); };
+    if (system.addEventListener) system.addEventListener('change', follow);
+  }
+  show(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  bar.appendChild(btn);
+})();

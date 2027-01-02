@@ -7,27 +7,31 @@
 <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#F3F5F4">
+<meta name="theme-color" content="#FFFFFF">
+<script>
+/* Set the appearance before the page paints: the saved choice, else the system setting. */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t})();
+</script>
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/toc.js" defer></script>
 <script src="assets/js/publications.js" defer></script>
 <style>
-  .stats{display:grid;grid-template-columns:1fr 1.25fr .8fr 1fr;gap:15px;padding:14px 0 18px}
-  .stat{display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:start;gap:6px 10px}
-  .stat svg{width:23px;height:23px;color:#39796a}
-  .stat b{font:520 32px/1 var(--font);color:#144f43;letter-spacing:-.04em}
-  .stat span{grid-column:1/-1;font:500 14px/1.35 var(--font);color:#405754;margin-top:6px}
-  @media(max-width:800px){
-    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-    .stat span{font-size:13px}
-  }
+  /* Headline figures: four large numbers, each with its label beneath. */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 28px;padding:6px 0 4px}
+  .stat{display:flex;flex-direction:column;gap:8px}
+  .stat svg{display:none}
+  .stat b{font:650 clamp(2.4rem,4.4vw,3.3rem)/1 var(--font);color:var(--moss);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+  .stat span{font-size:.9rem;line-height:1.4;color:var(--body);font-weight:500;max-width:11em}
+  @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .stats-note{margin:10px 8px 18px;font-size:.84rem;color:var(--faint)}
   .stats-note a{color:var(--moss)}
   .item{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding:15px 0}
   .item+.item{border-top:1px solid var(--rule)}
   .sub-head+.item{border-top:none}
-  .item-when{font-size:.85rem;color:var(--faint);padding-top:2px}
-  .item-what{font-family:var(--serif);font-size:1.12rem;font-weight:400;line-height:1.4}
+  .item-when{font:500 .76rem/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--faint);padding-top:4px}
+  .item-what{font-size:1.02rem;font-weight:600;letter-spacing:-.012em;line-height:1.4}
   .item-role{font-size:.88rem;color:var(--moss-bright);margin-top:3px}
   .item-detail{font-size:.9rem;color:var(--quiet);margin-top:3px;line-height:1.65}
   @media(max-width:600px){.item{grid-template-columns:1fr;gap:4px}}
@@ -43,7 +47,7 @@
 
 <header class="topbar">
   <nav class="nav">
-    <a class="brand" href="index.html" aria-label="Wangyipu Li &ndash; home"><img src="assets/images/brand/logo.webp" alt="Wangyipu Li" width="537" height="144"></a>
+    <a class="brand" href="index.html" aria-label="Wangyipu Li &ndash; home"><img class="logo-light" src="assets/images/brand/logo.webp" alt="Wangyipu Li" width="537" height="144"><img class="logo-dark" src="assets/images/brand/logo-dark.webp" alt="Wangyipu Li" width="537" height="144"></a>
     <a href="index.html">About</a>
     <a href="research.html">Research</a>
     <a href="publications.html" aria-current="page">Publications</a>
@@ -151,7 +155,7 @@
           <h3 class="paper-title">An hourly evapotranspiration remote sensing model based on Transformer encoder</h3>
           <div class="authors"><strong>Wangyipu Li</strong>, Z. Yao, Y. Cui, et al.</div>
           <div class="pub-meta">
-            <span class="topics">Evapotranspiration · Remote sensing · Machine learning</span>
+            <span class="topics">Evapotranspiration · Machine learning</span>
           </div>
         </div>
       </li>
@@ -161,8 +165,8 @@
           <div class="venue"><span class="jrnl">European Journal of Agronomy</span></div>
           <h3 class="paper-title">China's spring and summer maize growth exhibit differential sensitivities to recent climate change: evidence from satellite observations and machine learning</h3>
           <div class="authors">Yang Song, <strong>Wangyipu Li</strong>, Xun Yu, Xianglin Ji, Xiaoliang Lu, Xing Li, Chao Zhang, Yong He, Xiangyuan Wan, Jing Wang</div>
-          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Agronomy">JCR Q1 · IF 6.7 (2025)</span> <a href="https://doi.org/10.1016/j.eja.2026.128106" target="_blank" rel="noopener">DOI</a>
-            <span class="topics">Crop growth · Climate impacts · Remote sensing · Machine learning</span>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Agronomy">JCR Q1 · IF <span class="ifv">6.7</span> (2025)</span> <a href="https://doi.org/10.1016/j.eja.2026.128106" target="_blank" rel="noopener">DOI</a>
+            <span class="topics">Crop growth · Climate impacts</span>
           </div>
         </div>
       </li>
@@ -172,7 +176,7 @@
           <div class="venue"><span class="jrnl">Earth System Science Data</span></div>
           <h3 class="paper-title">A benchmark dataset for global evapotranspiration estimation based on FLUXNET2015 from 2000 to 2022</h3>
           <div class="authors"><strong>Wangyipu Li</strong>, Zhaoyuan Yao, Yifan Qu, Hanbo Yang, Yang Song, Lisheng Song, Lifeng Wu, Yaokui Cui</div>
-          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Multidisciplinary geosciences">JCR Q1 · IF 13.6 (2025)</span> <a href="https://doi.org/10.5194/essd-17-3835-2025" target="_blank" rel="noopener">DOI</a>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Multidisciplinary geosciences">JCR Q1 · IF <span class="ifv">13.6</span> (2025)</span> <a href="https://doi.org/10.5194/essd-17-3835-2025" target="_blank" rel="noopener">DOI</a>
             <span class="topics">Evapotranspiration · Flux observations</span>
           </div>
         </div>
@@ -183,7 +187,7 @@
           <div class="venue"><span class="jrnl">ISPRS Journal of Photogrammetry and Remote Sensing</span></div>
           <h3 class="paper-title">A_OPTRAM-ET: An automatic optical trapezoid model for evapotranspiration estimation and its global-scale assessments</h3>
           <div class="authors">Zhaoyuan Yao, <strong>Wangyipu Li</strong>, Yaokui Cui</div>
-          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Remote sensing">JCR Q1 · IF 12.9 (2025)</span> <a href="https://doi.org/10.1016/j.isprsjprs.2024.10.019" target="_blank" rel="noopener">DOI</a>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Remote sensing">JCR Q1 · IF <span class="ifv">12.9</span> (2025)</span> <a href="https://doi.org/10.1016/j.isprsjprs.2024.10.019" target="_blank" rel="noopener">DOI</a>
             <span class="topics">Evapotranspiration · Remote sensing</span>
           </div>
         </div>
@@ -194,7 +198,7 @@
           <div class="venue"><span class="jrnl">Environmental Research Letters</span></div>
           <h3 class="paper-title">Elevated CO<sub>2</sub> concentrations contribute to a closer relationship between vegetation growth and water availability in the Northern Hemisphere mid-latitudes</h3>
           <div class="authors">Yang Song, Yahui Guo, Shijie Li, <strong>Wangyipu Li</strong>, Xiuliang Jin</div>
-          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Q1 in Meteorology &amp; Atmospheric Sciences, Q2 in Environmental Sciences">JCR Q1/Q2 · IF 5.4 (2025)</span> <a href="https://doi.org/10.1088/1748-9326/ad5f43" target="_blank" rel="noopener">DOI</a>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Q1 in Meteorology &amp; Atmospheric Sciences, Q2 in Environmental Sciences">JCR Q1 · IF <span class="ifv">5.4</span> (2025)</span> <a href="https://doi.org/10.1088/1748-9326/ad5f43" target="_blank" rel="noopener">DOI</a>
             <span class="topics">Vegetation dynamics · Water availability</span>
           </div>
         </div>
@@ -205,7 +209,7 @@
           <div class="venue"><span class="jrnl">Journal of Hydrology</span></div>
           <h3 class="paper-title">A ground-independent method for obtaining complete time series of in situ evapotranspiration observations</h3>
           <div class="authors"><strong>Wangyipu Li</strong>, Zhaoyuan Yao, Xiaoduo Pan, Zhihao Wei, Bo Jiang, Jing Wang, Ming Xu, Yaokui Cui</div>
-          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Water resources">JCR Q1 · IF 7.3 (2025)</span> <a href="https://doi.org/10.1016/j.jhydrol.2024.130888" target="_blank" rel="noopener">DOI</a>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Water resources">JCR Q1 · IF <span class="ifv">7.3</span> (2025)</span> <a href="https://doi.org/10.1016/j.jhydrol.2024.130888" target="_blank" rel="noopener">DOI</a>
             <span class="topics">Evapotranspiration · Flux observations</span>
           </div>
         </div>
