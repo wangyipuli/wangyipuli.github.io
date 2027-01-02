@@ -19,11 +19,12 @@ document.documentElement.dataset.theme=t})();
 <script src="assets/js/publications.js" defer></script>
 <style>
   /* Headline figures: four large numbers, each with its label beneath. */
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 28px;padding:6px 0 4px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 28px;padding:6px 0 4px;margin-bottom:40px}
   .stat{display:flex;flex-direction:column;gap:8px}
   .stat svg{display:none}
   .stat b{font:650 clamp(2.4rem,4.4vw,3.3rem)/1 var(--font);color:var(--moss);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
   .stat span{font-size:.9rem;line-height:1.4;color:var(--body);font-weight:500;max-width:11em}
+  .stat a{color:var(--moss);text-underline-offset:3px}
   @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .stats-note{margin:10px 8px 18px;font-size:.84rem;color:var(--faint)}
   .stats-note a{color:var(--moss)}
@@ -102,15 +103,14 @@ document.documentElement.dataset.theme=t})();
       <b data-count="lead">3</b><span>First or corresponding author</span>
     </div>
     <div class="stat">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12Q3 5 10 5v3q-4 0-4 5h4v6H3z M14 12q0-7 7-7v3q-4 0-4 5h4v6h-7z"/></svg>
-      <b>42</b><span>Citations</span>
-    </div>
-    <div class="stat">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2z M12 17v5 M8 22h8 M6 13l4-4 3 3 5-5"/></svg>
       <b data-count="talks">3</b><span>Talks &amp; Posters</span>
     </div>
+    <div class="stat">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12Q3 5 10 5v3q-4 0-4 5h4v6H3z M14 12q0-7 7-7v3q-4 0-4 5h4v6h-7z"/></svg>
+      <b>42</b><span>Citations from <a href="https://scholar.google.com/citations?user=nMaoGwwAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a></span>
+    </div>
   </div>
-  <p class="stats-note">Citation figures from <a href="https://scholar.google.com/citations?user=nMaoGwwAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
   <section class="band" id="journal">
     <div class="band-head">
