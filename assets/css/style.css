@@ -350,14 +350,20 @@ img,video{max-width:100%}
 }
 #pub-filters :is(input,select,button){font:inherit;font-size:.85rem;color:var(--ink);min-width:0}
 #pub-filters :is(.pub-query,select){
-  min-width:0;height:40px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:0 12px
+  min-width:0;height:40px;background-color:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:0 12px
 }
 #pub-filters :is(.pub-query,select):focus-within{outline:2px solid var(--moss);outline-offset:1px}
 .pub-query{display:flex;align-items:center;gap:8px;color:var(--quiet)}
 .pub-query svg{flex:none}
 #pub-filters input[type="search"]{width:100%;border:none;outline:none;background:none}
-#pub-filters select{cursor:pointer;text-overflow:ellipsis;width:100%}
-#pub-filters select:has(option:checked:not([value=""])){background:var(--moss-wash);color:var(--moss)}
+/* The menus draw their own chevron, so it can sit clear of the border. */
+#pub-filters select[name]{
+  cursor:pointer;text-overflow:ellipsis;width:100%;
+  -webkit-appearance:none;appearance:none;padding-right:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%237e908b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:11px auto;
+}
+#pub-filters select:has(option:checked:not([value=""])){background-color:var(--moss-wash);color:var(--moss)}
 #pub-filters button{border:none;background:none;color:var(--moss);cursor:pointer;padding:8px 4px}
 #pub-filters button:enabled:hover{text-decoration:underline}
 #pub-filters button:disabled{color:var(--faint);cursor:default}
@@ -418,7 +424,7 @@ img,video{max-width:100%}
   #pub-filters:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px}
   .pub-query{grid-column:1/6}
   #pub-filters button{grid-area:1/6/2/7;padding:0;min-height:42px}
-  #pub-filters select{grid-column:span 2;padding:0 5px}
+  #pub-filters select[name]{grid-column:span 2;padding:0 24px 0 8px;background-position:right 9px center;background-size:10px auto}
   #pub-filters :is(input,select){font-size:16px}
   #pub-count{margin-left:0}
   #journal .band-head{align-items:start;flex-direction:column}
@@ -430,7 +436,7 @@ img,video{max-width:100%}
   .role-switch label:last-child{white-space:nowrap}
 }
 @media(max-width:374px){
-  #pub-filters select{font-size:14px;padding:0 2px}
+  #pub-filters select[name]{font-size:14px;padding:0 19px 0 5px;background-position:right 6px center}
 }
 @media(max-width:640px){.venue{font-size:12px}.paper-title{font-size:17px}}
 @media print{#pub-filters:not([hidden]){display:none}}
@@ -526,7 +532,6 @@ img,video{max-width:100%}
   .topbar{transition:box-shadow .2s ease}
   .topbar.scrolled{box-shadow:0 4px 16px rgb(14 54 46 / 7%)}
   .paper-title,.role-switch span,.paper-body{transition:color .17s ease,border-color .17s ease}
-  .cite:focus-within .paper-title{color:var(--accent)}
 }
 @media screen and (max-width:980px){
   .shell .hero-lead{margin-bottom:32px}
@@ -540,9 +545,6 @@ img,video{max-width:100%}
     background:var(--moss);transform:scaleX(0);transform-origin:left;
   }
   .nav a:is(:hover,:focus-visible,[aria-current]):not(.brand)::after{transform:scaleX(1)}
-}
-@media(hover:hover){
-  .cite:hover .paper-title{color:var(--accent)}
 }
 @media(prefers-reduced-motion:no-preference){
   .nav a::after{transition:transform .2s ease-out}
@@ -619,6 +621,6 @@ img,video{max-width:100%}
 [data-theme="dark"] .mode-switch .sun{display:block}
 /* On a phone the page links scroll sideways; the switch stays pinned at the right edge. */
 @media(max-width:980px){
-  .mode-switch{position:sticky;right:0;margin-left:auto;box-shadow:0 0 0 8px var(--paper)}
+  .mode-switch{position:sticky;right:0;margin-left:auto;box-shadow:8px 0 0 10px var(--paper)}
 }
 @media print{.mode-switch{display:none}}

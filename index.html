@@ -25,7 +25,8 @@ catch (e) { document.documentElement.classList.add('intro'); }
 <style>
   /* ── About: a cinematic picture carrying only the headline; the bio sits below it ── */
   .hero{margin-bottom:18px;container-type:inline-size}
-  .hero-frame{position:relative;border-radius:var(--radius);overflow:hidden;background:#050d0c;box-shadow:var(--shadow)}
+  /* Light page: a rounded picture with the headline set on it in white. */
+  .hero-frame{position:relative;border-radius:clamp(12px,2.2cqw,22px);overflow:hidden;isolation:isolate;background:#050d0c}
   /* Anchored to the top of the picture so the satellite, which sits in its top-right corner,
      is never cropped. The slow zoom grows away from that same corner for the same reason. */
   .hero-img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 0%;
@@ -42,6 +43,16 @@ catch (e) { document.documentElement.classList.add('intro'); }
   .hero-eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
   .hero h1{font-family:var(--font);font-weight:600;color:#fff;letter-spacing:-.04em;line-height:1.08;
            font-size:2.6rem;font-size:clamp(1.55rem,4.9cqw,3.2rem);text-shadow:0 2px 24px rgba(0,0,0,.45);max-width:16em}
+  /* Dark page: the picture has no bottom edge. It dissolves into the page, and the headline
+     sits on that transition in the page's own ink. */
+  [data-theme="dark"] .hero-frame{border-radius:clamp(12px,2.2cqw,22px) clamp(12px,2.2cqw,22px) 0 0;background:none;
+    --fade:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.55) 62%,transparent 86%)}
+  [data-theme="dark"] :is(.hero-img,.hero-shade){-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+  [data-theme="dark"] .hero-shade{background:radial-gradient(120% 90% at 50% 40%,rgba(4,14,12,0) 55%,rgba(4,14,12,.45) 100%)}
+  [data-theme="dark"] .hero-over{left:0;right:0;bottom:6px}
+  [data-theme="dark"] .hero-eyebrow{color:var(--moss)}
+  [data-theme="dark"] .hero h1{color:var(--ink);text-shadow:none}
+  @container (min-width:561px){[data-theme="dark"] .hero-img{aspect-ratio:16/9}}
   .hero-lead{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 34px 30px;margin-top:18px}
   .hero-lead p{font-size:1.06rem;line-height:1.7;color:var(--body)}
   .hero-lead p+p{margin-top:.8em}
