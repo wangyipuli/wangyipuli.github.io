@@ -4,6 +4,17 @@
   // A paper can have both roles. Count it once, excluding manuscripts under review.
   const roleNames = {first: 'first author', corresponding: 'corresponding author', co: 'co-author'};
   const roleFilter = item => item.dataset.role === 'co' ? 'co' : 'lead';
+  // Short labels keep the three filters legible on narrow phones.
+  const compact = window.matchMedia('(max-width: 450px)');
+  function labelFilters() {
+    year.options[0].text = compact.matches ? 'Year' : 'All years';
+    journal.options[0].text = compact.matches ? 'Journal' : 'All journals';
+    topic.options[0].text = compact.matches ? 'Topic' : 'All topics';
+    query.placeholder = compact.matches ? 'Search articles' : 'Search articles or authors';
+  }
+  labelFilters();
+  compact.addEventListener('change', labelFilters);
+
   // Index the complete bylines before fitting them to the available width.
   const papers = [...document.querySelectorAll('#journal .cite')].map(item => ({
     item,

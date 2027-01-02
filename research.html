@@ -11,12 +11,10 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/toc.js" defer></script>
 <style>
-  /* A theme is the card's heading; the focuses under it are numbered. */
-  .theme{counter-reset:focus}
   /* The theme's heading is a banner: its picture, with the title and the collapse button
      on a dark fade along the bottom edge. */
-  .theme{padding:0;overflow:hidden}
-  .theme .band-head{position:relative;display:block;margin:0;background:#0c1f1a}
+  .theme{padding:0;counter-reset:focus;margin-bottom:24px}
+  .theme .band-head{position:relative;display:block;margin:0;background:#0c1f1a;overflow:hidden;border-radius:14px}
   .theme-img{display:block;width:100%;height:auto;aspect-ratio:1952/806;min-height:230px;object-fit:cover}
   .theme .band-head::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(to top,rgba(5,18,15,.92) 0%,rgba(5,18,15,.62) 24%,rgba(5,18,15,0) 52%)}
@@ -26,16 +24,16 @@
   .theme-toggle{
     flex:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;
     font:inherit;font-size:.82rem;font-weight:600;color:#fff;
-    padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.55);
+    padding:8px 16px;border-radius:999px;border:0;
     background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
     transition:background .15s ease;
   }
   .theme-toggle:hover{background:rgba(255,255,255,.28)}
   .theme-toggle svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
   .theme.is-collapsed .theme-toggle svg{transform:rotate(180deg)}
-  .theme-body{padding:28px 34px 30px}
+  .theme-body{padding:30px 0}
   .theme.is-collapsed .theme-body{display:none}
-  @media(max-width:980px){.theme-bar{left:20px;right:20px;bottom:16px}.theme-body{padding:22px 20px}}
+  @media(max-width:980px){.theme-bar{left:20px;right:20px;bottom:16px}.theme-body{padding:24px 0}}
   /* On a phone the banner stays a picture with the title on it: the picture is cropped taller,
      the fade is deepened, and the collapse button shrinks to its arrow. */
   @media(max-width:700px){
@@ -46,43 +44,43 @@
     .theme-toggle{width:36px;height:36px;padding:0;justify-content:center}
     .theme-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   }
-  /* The whole cover activates the native toggle. Folded themes keep a strip of the image. */
+  /* The whole cover activates the native toggle. Only the body collapses, keeping the cover and control in place. */
   @media screen and (min-width:981px){
-    .theme{border:1px solid var(--rule);border-radius:16px;margin-bottom:24px}
     .theme-bar{inset:0;padding:24px 30px}
     .theme .band-head h2{font-size:clamp(1.5rem,2.35vw,2rem);text-wrap:balance}
     .theme-toggle{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(5,23,23,.48)}
     .theme-toggle::after{content:"";position:absolute;inset:0}
     .theme-toggle:hover,.theme-toggle:focus-visible{background:white;color:var(--moss)}
-    .theme.is-collapsed .theme-img{position:absolute;inset:0;height:100%;min-height:0;object-position:center 66%}
-    .theme.is-collapsed .band-head::after{background:linear-gradient(90deg,rgba(4,23,24,.86),rgba(4,23,24,.48))}
-    .theme.is-collapsed .theme-bar{position:relative;align-items:center}
   }
   .topic h3{display:flex;align-items:baseline;gap:12px}
   .topic h3::before{counter-increment:focus;content:counter(focus,decimal-leading-zero);flex:none;font-family:var(--font);font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--moss-bright)}
-  @media(max-width:600px){.theme .band-head h2{font-size:1.4rem}}
+  @media(max-width:600px){
+    .theme-bar{left:14px;right:14px}
+    .theme .band-head h2{font-size:min(6.5vw,1.4rem);text-wrap:balance}
+  }
   .topic{padding-bottom:26px}
   .topic:last-child{padding-bottom:0}
-  .topic+.topic{border-top:1px solid var(--rule);padding-top:26px}
+  .topic+.topic{padding-top:22px}
   .topic h3{font-family:var(--serif);font-size:1.2rem;font-weight:700;margin-bottom:8px;line-height:1.35}
   .topic p{font-size:.95rem;line-height:1.78;color:var(--body)}
   .topic .keys{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
   .key{font-size:.8rem;font-weight:700;color:var(--moss);background:var(--moss-wash);padding:5px 12px;border-radius:999px}
   .topic figure{margin-top:18px}
-  .topic img{display:block;max-width:100%;height:auto;border-radius:12px;box-shadow:0 1px 2px rgba(20,24,28,.06),0 10px 28px -14px rgba(20,24,28,.25)}
-  .topic video{display:block;width:100%;height:auto;border-radius:12px;background:var(--moss-wash);box-shadow:0 1px 2px rgba(20,24,28,.06),0 10px 28px -14px rgba(20,24,28,.25)}
+  .topic img{display:block;max-width:100%;height:auto;}
+  .topic video{display:block;width:100%;height:auto;background:var(--moss-wash);}
   .topic figcaption{font-size:.84rem;font-style:italic;line-height:1.55;color:var(--faint);margin-top:9px}
   /* Workflow figure: an animated schematic record -- observed with gaps, gap-filled, then prolonged */
   .wf{--obs:#2C7A63;--fill:#C97A1E;container-type:inline-size}
   .wf-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .wf-steps li{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:12px;border:1px solid var(--rule);opacity:.55;transition:opacity .4s ease,background .4s ease,border-color .4s ease}
-  .wf-steps li.is-done{opacity:.8}
-  .wf-steps li.is-on{opacity:1;background:var(--moss-wash);border-color:transparent}
+  .wf-steps li{display:flex;align-items:center;gap:9px;padding:6px 0;opacity:.78;transition:opacity .4s ease}
+  .wf-steps li.is-on .d-t{color:var(--moss)}
+  .wf-steps li.is-on{opacity:1}
   .d-n{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--faint);color:#fff;font-size:.72rem;font-weight:700;transition:background .4s ease}
-  .wf-steps li.is-on .d-n,.wf-steps li.is-done .d-n{background:var(--moss)}
+  .wf-steps li.is-on .d-n{background:var(--moss)}
+  .wf-steps li.is-done .d-n{background:var(--moss-wash);color:var(--moss)}
   .d-t{font-size:.86rem;font-weight:700;line-height:1.3;color:var(--ink)}
   .d-s{font-size:.74rem;line-height:1.35;color:var(--quiet)}
-  .wf-stage{border:1px solid var(--rule);border-radius:12px;padding:6px 10px 2px;background:var(--paper)}
+  .wf-stage{padding:6px 0 2px}
   .wf-canvas{display:block;width:100%;height:230px}
   .wf-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:10px}
   .wf-legend{display:flex;flex-wrap:wrap;gap:4px 16px}
@@ -90,11 +88,11 @@
   .wf-k::before{content:"";flex:none;width:14px;height:2px;border-radius:2px;background:var(--obs)}
   .wf-k-fill::before{background:var(--fill)}
   .wf-k-gap::before{height:10px;border-radius:2px;background:repeating-linear-gradient(135deg,rgba(111,122,119,.55) 0 1.5px,rgba(111,122,119,.12) 1.5px 4px)}
-  .wf-replay{font:inherit;font-size:.78rem;font-weight:600;color:var(--moss);background:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px;cursor:pointer}
-  .wf-replay:hover{background:var(--moss-wash)}
+  .wf-replay{font:inherit;font-size:.78rem;font-weight:600;color:var(--moss);background:none;border:0;padding:4px 0;cursor:pointer}
+  .wf-replay:hover{text-decoration:underline}
   @container (max-width:560px){
     .wf-steps{grid-template-columns:1fr;gap:6px}
-    .wf-steps li{padding:6px 10px}
+    .wf-steps li{padding:3px 0}
     .wf-canvas{height:190px}
   }
   @media (prefers-reduced-motion:reduce){.wf-replay{display:none}}
@@ -245,7 +243,7 @@
 
     var W = 0, H = 0, hatch = null, css = getComputedStyle(fig);
     var C = { obs: css.getPropertyValue('--obs').trim() || '#2C7A63', fill: css.getPropertyValue('--fill').trim() || '#C97A1E',
-              rule: '#E6EAE8', base: '#CBD4D1', text: '#6F7A77', ink: '#2F3836' };
+              base: '#CBD4D1', text: '#6F7A77', ink: '#2F3836' };
     function size() {
       var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
       W = r.width; H = r.height;
@@ -278,13 +276,10 @@
       ctx.font = '11px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
       ctx.textBaseline = 'alphabetic';
 
-      /* year grid and tick labels: every year while zoomed in, every fifth once zoomed out */
+      /* year tick labels: every year while zoomed in, every fifth once zoomed out */
       for (var y = Y0; y <= Y1; y++) {
         var x = X(y), five = y % 5 === 0, a = five ? 1 : 1 - z;
         if (x < L - 0.5 || x > R + 0.5 || a <= 0.02) continue;
-        ctx.globalAlpha = fade * a;
-        ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, top); ctx.lineTo(Math.round(x) + 0.5, bot); ctx.stroke();
         /* on a narrow figure the yearly labels would collide: show every other one */
         var thin = (R - L) / (O1 - O0) < 44 && y % 2 === 0;
         ctx.globalAlpha = fade * (thin ? (five ? z : 0) : a);
@@ -292,7 +287,7 @@
           ctx.textAlign = edge < 0 ? 'left' : (edge > 0 ? 'right' : 'center'); ctx.fillText(y, edge < 0 ? L : (edge > 0 ? R : x), H - 7); }
       }
       ctx.globalAlpha = fade;
-      ctx.strokeStyle = C.base; ctx.beginPath(); ctx.moveTo(L, bot + 0.5); ctx.lineTo(R, bot + 0.5); ctx.stroke();
+      ctx.strokeStyle = C.base; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, bot + 0.5); ctx.lineTo(R, bot + 0.5); ctx.stroke();
 
       /* gaps: the hatching comes in as the missing stretches fade out, and eases off as they are filled */
       ctx.globalAlpha = fade * pDraw * (1 - 0.7 * pFill); ctx.fillStyle = hatch;
