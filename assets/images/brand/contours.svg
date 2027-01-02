@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 88" fill="none">
+  <defs>
+    <path id="ridge" d="M-8 108 C75 108 81 28 154 46 S231 74 268 20 S343 -19 367 -9 S414 8 448 -26"/>
+    <linearGradient id="fade">
+      <stop stop-color="#328571" stop-opacity="0"/>
+      <stop offset="1" stop-color="#328571" stop-opacity=".26"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#fade)" stroke-width="1">
+    <use href="#ridge" y="-40"/><use href="#ridge" y="-30"/>
+    <use href="#ridge" y="-20"/><use href="#ridge" y="-10"/>
+    <use href="#ridge"/><use href="#ridge" y="10"/>
+    <use href="#ridge" y="20"/><use href="#ridge" y="30"/>
+    <use href="#ridge" y="40"/><use href="#ridge" y="50"/>
+    <use href="#ridge" y="60"/><use href="#ridge" y="70"/>
+    <use href="#ridge" y="80"/><use href="#ridge" y="90"/>
+    <use href="#ridge" y="100"/>
+  </g>
+</svg>

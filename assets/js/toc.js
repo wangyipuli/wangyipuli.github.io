@@ -33,8 +33,10 @@
       if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
   }
+  var header = document.querySelector('.topbar');
   function update() {
     ticking = false;
+    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
     if (pinned >= 0) { mark(pinned); return; }
     var cur = -1;                        // above the first section nothing is lit
     targets.forEach(function (t, i) {

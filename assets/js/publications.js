@@ -86,17 +86,30 @@
   options(journal, papers.map(p => p.journal).filter(Boolean).sort());
   options(topic, papers.flatMap(p => p.topics).sort());
 
+  const list = document.querySelector('#journal .cites');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  let reveal;
   function update() {
     const words = query.value.trim().toLowerCase().split(/\s+/);
     let count = 0;
+    let changed = false;
     for (const paper of papers) {
       const match = (!year.value || year.value === paper.year)
         && (!journal.value || journal.value === paper.journal)
         && (!topic.value || paper.topics.includes(topic.value))
         && (!authorship.value || authorship.value === roleFilter(paper.item))
         && words.every(word => paper.text.includes(word));
+      if (paper.item.hidden === match) changed = true;
       paper.item.hidden = !match;
       if (match) count++;
+    }
+    // Skip animation while typing if the same papers still match.
+    if (changed && list.animate && motion.matches) {
+      reveal?.cancel();
+      if (count) reveal = list.animate([
+        {opacity: .65, transform: 'translateY(4px)'},
+        {opacity: 1, transform: 'translateY(0)'}
+      ], {duration: 175, easing: 'ease-out'});
     }
     const active = !!(query.value || year.value || journal.value || topic.value || authorship.value);
     form.querySelector('button').disabled = !active;
