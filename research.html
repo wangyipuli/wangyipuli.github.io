@@ -46,6 +46,18 @@
     .theme-toggle{width:36px;height:36px;padding:0;justify-content:center}
     .theme-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   }
+  /* The whole cover activates the native toggle. Folded themes keep a strip of the image. */
+  @media screen and (min-width:981px){
+    .theme{border:1px solid var(--rule);border-radius:16px;margin-bottom:24px}
+    .theme-bar{inset:0;padding:24px 30px}
+    .theme .band-head h2{font-size:clamp(1.5rem,2.35vw,2rem);text-wrap:balance}
+    .theme-toggle{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(5,23,23,.48)}
+    .theme-toggle::after{content:"";position:absolute;inset:0}
+    .theme-toggle:hover,.theme-toggle:focus-visible{background:white;color:var(--moss)}
+    .theme.is-collapsed .theme-img{position:absolute;inset:0;height:100%;min-height:0;object-position:center 66%}
+    .theme.is-collapsed .band-head::after{background:linear-gradient(90deg,rgba(4,23,24,.86),rgba(4,23,24,.48))}
+    .theme.is-collapsed .theme-bar{position:relative;align-items:center}
+  }
   .topic h3{display:flex;align-items:baseline;gap:12px}
   .topic h3::before{counter-increment:focus;content:counter(focus,decimal-leading-zero);flex:none;font-family:var(--font);font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--moss-bright)}
   @media(max-width:600px){.theme .band-head h2{font-size:1.4rem}}
@@ -106,7 +118,7 @@
 <div class="page">
 
 <aside class="sidebar">
-  <img class="portrait" src="assets/images/profile/portrait.jpg" alt="Portrait of Wangyipu Li">
+  <div class="portrait"><img src="assets/images/profile/portrait.jpg" alt="Portrait of Wangyipu Li"></div>
   <a class="sb-name" href="index.html">Li, Wangyipu</a>
   <div class="sb-cn" lang="zh-Hans">李王轶朴</div>
   <div class="sb-role">PhD student in Forestry<br><strong>University of Wisconsin&ndash;Madison</strong></div>

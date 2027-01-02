@@ -10,32 +10,16 @@
 <meta name="theme-color" content="#F3F5F4">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/toc.js" defer></script>
+<script src="assets/js/publications.js" defer></script>
 <style>
-  .cites{list-style:none;counter-reset:cite}
-  .cite{position:relative;padding:0 0 11px 32px;font-size:.95rem;line-height:1.72;color:var(--body)}
-  .cite:last-child{padding-bottom:0}
-  .cite::before{counter-increment:cite;content:counter(cite) ".";position:absolute;left:0;top:0;width:24px;font-size:.88rem;color:var(--faint)}
-  /* Work not yet published is listed without a number. */
-  .cites--plain .cite{padding-left:0}
-  .cites--plain .cite::before{content:none}
-  .cite .me{font-weight:700;color:var(--ink)}
-  .cite .jrnl{font-weight:700;font-style:italic}
-  .cite .yr{font-weight:400}
-  .cite a{color:var(--moss);text-decoration:none;border-bottom:1px solid rgba(31,82,69,.3);font-size:.86rem;white-space:nowrap}
-  .cite a:hover{border-bottom-color:var(--moss)}
-  .cite .flag{font-size:.82rem;font-style:italic;color:var(--faint)}
-  @media(max-width:600px){.cite{padding-left:24px}}
-  /* One strip, the figures separated by hairlines. */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:18px 0}
-  .stat{padding:2px 8px;text-align:center}
-  .stat+.stat{border-left:1px solid var(--rule)}
-  .stat b{display:block;font-family:var(--serif);font-size:2rem;font-weight:400;color:var(--moss);line-height:1.05}
-  .stat span{display:block;margin-top:6px;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--quiet);line-height:1.35}
-  @media(max-width:600px){
-    .stats{padding:14px 0}
-    .stat{padding:2px 3px}
-    .stat b{font-size:1.6rem}
-    .stat span{font-size:.56rem;letter-spacing:.02em}
+  .stats{display:grid;grid-template-columns:1fr 1.25fr .8fr 1fr;gap:15px;padding:14px 0 18px}
+  .stat{display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:start;gap:6px 10px}
+  .stat svg{width:23px;height:23px;color:#39796a}
+  .stat b{font:520 32px/1 var(--font);color:#144f43;letter-spacing:-.04em}
+  .stat span{grid-column:1/-1;font:500 14px/1.35 var(--font);color:#405754;margin-top:6px}
+  @media(max-width:800px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+    .stat span{font-size:13px}
   }
   .stats-note{margin:10px 8px 18px;font-size:.84rem;color:var(--faint)}
   .stats-note a{color:var(--moss)}
@@ -72,7 +56,7 @@
 <div class="page">
 
 <aside class="sidebar">
-  <img class="portrait" src="assets/images/profile/portrait.jpg" alt="Portrait of Wangyipu Li">
+  <div class="portrait"><img src="assets/images/profile/portrait.jpg" alt="Portrait of Wangyipu Li"></div>
   <a class="sb-name" href="index.html">Li, Wangyipu</a>
   <div class="sb-cn" lang="zh-Hans">李王轶朴</div>
   <div class="sb-role">PhD student in Forestry<br><strong>University of Wisconsin&ndash;Madison</strong></div>
@@ -89,8 +73,7 @@
   <nav class="toc" aria-label="On this page">
     <div class="toc-label">On this page</div>
     <a href="#journal">Journal articles</a>
-    <a href="#conference-papers">Conference papers</a>
-    <a href="#presentations">Conference presentations</a>
+    <a href="#presentations">Talks &amp; Posters</a>
     <a href="#ip">Intellectual property</a>
   </nav>
 
@@ -106,69 +89,156 @@
   </section>
 
   <div class="stats">
-    <div class="stat"><b>7</b><span>Peer-reviewed articles</span></div>
-    <div class="stat"><b>3</b><span>First author</span></div>
-    <div class="stat"><b>42</b><span>Citations</span></div>
-    <div class="stat"><b>3</b><span>Conference presentations</span></div>
+    <div class="stat">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h10l5 5v15H5z M14 2v6h6 M9 12h7 M9 16h6"/></svg>
+      <b data-count="published">7</b><span>Peer-reviewed articles</span>
+    </div>
+    <div class="stat">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2L1.6 9.5l7.2-1z"/></svg>
+      <b data-count="lead">3</b><span>First or corresponding author</span>
+    </div>
+    <div class="stat">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12Q3 5 10 5v3q-4 0-4 5h4v6H3z M14 12q0-7 7-7v3q-4 0-4 5h4v6h-7z"/></svg>
+      <b>42</b><span>Citations</span>
+    </div>
+    <div class="stat">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2z M12 17v5 M8 22h8 M6 13l4-4 3 3 5-5"/></svg>
+      <b data-count="talks">3</b><span>Talks &amp; Posters</span>
+    </div>
   </div>
   <p class="stats-note">Citation figures from <a href="https://scholar.google.com/citations?user=nMaoGwwAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
   <section class="band" id="journal">
     <div class="band-head">
       <h2>Journal Articles</h2>
-      <span class="note">newest first</span>
+      <span id="pub-count" role="status" class="note"></span>
+    </div>
+    <form id="pub-filters" role="search" aria-label="Journal articles" hidden>
+      <label class="pub-query">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" name="query" aria-label="Search articles" placeholder="Search articles or authors">
+      </label>
+      <select name="year" aria-label="Year"><option value="">All years</option></select>
+      <select name="journal" aria-label="Journal"><option value="">All journals</option></select>
+      <select name="topic" aria-label="Research topic"><option value="">All topics</option></select>
+      <button type="reset" disabled>Clear</button>
+      <div class="role-switch" role="radiogroup" aria-label="Authorship">
+        <label><input type="radio" name="authorship" value="" checked><span>All</span></label>
+        <label><input type="radio" name="authorship" value="lead"><span>First or corresponding author</span></label>
+        <label><input type="radio" name="authorship" value="co"><span>Co-author</span></label>
+      </div>
+    </form>
+    <div class="pub-empty" hidden>
+      No matching articles. Try another keyword or clear the filters.
     </div>
 
-    <h3 class="sub-head">Under review</h3>
-    <ul class="cites cites--plain">
-      <li class="cite">
-        <span class="me">Li, W.</span>, Lei, X., Song, Y., &amp; Gao, L. Leveraging widely distributed meteorological stations to estimate evapotranspiration using physics-informed deep learning.
+    <ol class="cites" reversed>
+      <li class="cite" data-role="first">
+        <div class="paper-index"><span class="serial" title="First author">#R2</span></div>
+        <div class="paper-body">
+          <div class="venue">Under review</div>
+          <h3 class="paper-title">Leveraging widely distributed meteorological stations to estimate evapotranspiration using physics-informed deep learning</h3>
+          <div class="authors"><strong>Wangyipu Li</strong>, X. Lei, Y. Song, L. Gao</div>
+          <div class="pub-meta">
+            <span class="topics">Evapotranspiration · Machine learning</span>
+          </div>
+        </div>
       </li>
-      <li class="cite">
-        <span class="me">Li, W.</span>, Yao, Z., Cui, Y., et al. An hourly evapotranspiration remote sensing model based on Transformer encoder.
+      <li class="cite" data-role="first">
+        <div class="paper-index"><span class="serial" title="First author">#R1</span></div>
+        <div class="paper-body">
+          <div class="venue">Under review</div>
+          <h3 class="paper-title">An hourly evapotranspiration remote sensing model based on Transformer encoder</h3>
+          <div class="authors"><strong>Wangyipu Li</strong>, Z. Yao, Y. Cui, et al.</div>
+          <div class="pub-meta">
+            <span class="topics">Evapotranspiration · Remote sensing · Machine learning</span>
+          </div>
+        </div>
       </li>
-    </ul>
-
-    <h3 class="sub-head">As first author</h3>
-    <ol class="cites">
-      <li class="cite">
-        <span class="me">Li, W.</span>, Yao, Z., Qu, Y., et al. (2025). A benchmark dataset for global evapotranspiration estimation based on FLUXNET2015 from 2000 to 2022. <span class="jrnl">Earth System Science Data</span>, 17(8), 3835&ndash;3855. <a href="https://doi.org/10.5194/essd-17-3835-2025" target="_blank" rel="noopener">DOI</a>
+      <li class="cite" data-role="co">
+        <div class="paper-index"><span class="serial" title="Co-author">#7</span><time>2026</time></div>
+        <div class="paper-body">
+          <div class="venue"><span class="jrnl">European Journal of Agronomy</span></div>
+          <h3 class="paper-title">China's spring and summer maize growth exhibit differential sensitivities to recent climate change: evidence from satellite observations and machine learning</h3>
+          <div class="authors">Yang Song, <strong>Wangyipu Li</strong>, Xun Yu, Xianglin Ji, Xiaoliang Lu, Xing Li, Chao Zhang, Yong He, Xiangyuan Wan, Jing Wang</div>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Agronomy">JCR Q1 · IF 6.7 (2025)</span> <a href="https://doi.org/10.1016/j.eja.2026.128106" target="_blank" rel="noopener">DOI</a>
+            <span class="topics">Crop growth · Climate impacts · Remote sensing · Machine learning</span>
+          </div>
+        </div>
       </li>
-      <li class="cite">
-        <span class="me">Li, W.</span>, Yao, Z., Pan, X., et al. (2024). A ground-independent method for obtaining complete time series of in situ evapotranspiration observations. <span class="jrnl">Journal of Hydrology</span>, 130888. <a href="https://doi.org/10.1016/j.jhydrol.2024.130888" target="_blank" rel="noopener">DOI</a>
+      <li class="cite" data-role="first">
+        <div class="paper-index"><span class="serial" title="First author">#6</span><time>2025</time></div>
+        <div class="paper-body">
+          <div class="venue"><span class="jrnl">Earth System Science Data</span></div>
+          <h3 class="paper-title">A benchmark dataset for global evapotranspiration estimation based on FLUXNET2015 from 2000 to 2022</h3>
+          <div class="authors"><strong>Wangyipu Li</strong>, Zhaoyuan Yao, Yifan Qu, Hanbo Yang, Yang Song, Lisheng Song, Lifeng Wu, Yaokui Cui</div>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Multidisciplinary geosciences">JCR Q1 · IF 13.6 (2025)</span> <a href="https://doi.org/10.5194/essd-17-3835-2025" target="_blank" rel="noopener">DOI</a>
+            <span class="topics">Evapotranspiration · Flux observations</span>
+          </div>
+        </div>
       </li>
-      <li class="cite">
-        <span class="me">Li, W.</span>, Song, Y., &amp; Wang, J. (2022). Impacts of canopy temperature and precipitation on vegetation productivity across agro-pastoral ecotones. <span class="jrnl">Acta Agrestia Sinica</span>, 30(6), 1319.
-       <span class="flag">Published in Chinese</span>
+      <li class="cite" data-role="co">
+        <div class="paper-index"><span class="serial" title="Co-author">#5</span><time>2024</time></div>
+        <div class="paper-body">
+          <div class="venue"><span class="jrnl">ISPRS Journal of Photogrammetry and Remote Sensing</span></div>
+          <h3 class="paper-title">A_OPTRAM-ET: An automatic optical trapezoid model for evapotranspiration estimation and its global-scale assessments</h3>
+          <div class="authors">Zhaoyuan Yao, <strong>Wangyipu Li</strong>, Yaokui Cui</div>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Remote sensing">JCR Q1 · IF 12.9 (2025)</span> <a href="https://doi.org/10.1016/j.isprsjprs.2024.10.019" target="_blank" rel="noopener">DOI</a>
+            <span class="topics">Evapotranspiration · Remote sensing</span>
+          </div>
+        </div>
+      </li>
+      <li class="cite" data-role="co">
+        <div class="paper-index"><span class="serial" title="Co-author">#4</span><time>2024</time></div>
+        <div class="paper-body">
+          <div class="venue"><span class="jrnl">Environmental Research Letters</span></div>
+          <h3 class="paper-title">Elevated CO<sub>2</sub> concentrations contribute to a closer relationship between vegetation growth and water availability in the Northern Hemisphere mid-latitudes</h3>
+          <div class="authors">Yang Song, Yahui Guo, Shijie Li, <strong>Wangyipu Li</strong>, Xiuliang Jin</div>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Q1 in Meteorology &amp; Atmospheric Sciences, Q2 in Environmental Sciences">JCR Q1/Q2 · IF 5.4 (2025)</span> <a href="https://doi.org/10.1088/1748-9326/ad5f43" target="_blank" rel="noopener">DOI</a>
+            <span class="topics">Vegetation dynamics · Water availability</span>
+          </div>
+        </div>
+      </li>
+      <li class="cite" data-role="first">
+        <div class="paper-index"><span class="serial" title="First author">#3</span><time>2024</time></div>
+        <div class="paper-body">
+          <div class="venue"><span class="jrnl">Journal of Hydrology</span></div>
+          <h3 class="paper-title">A ground-independent method for obtaining complete time series of in situ evapotranspiration observations</h3>
+          <div class="authors"><strong>Wangyipu Li</strong>, Zhaoyuan Yao, Xiaoduo Pan, Zhihao Wei, Bo Jiang, Jing Wang, Ming Xu, Yaokui Cui</div>
+          <div class="pub-meta"><span class="metrics" title="2026 Journal Citation Reports · Water resources">JCR Q1 · IF 7.3 (2025)</span> <a href="https://doi.org/10.1016/j.jhydrol.2024.130888" target="_blank" rel="noopener">DOI</a>
+            <span class="topics">Evapotranspiration · Flux observations</span>
+          </div>
+        </div>
+      </li>
+      <li class="cite" data-role="first">
+        <div class="paper-index"><span class="serial" title="First author">#2</span><time>2022</time></div>
+        <div class="paper-body">
+          <div class="venue"><span class="jrnl">Acta Agrestia Sinica</span></div>
+          <h3 class="paper-title">Impacts of canopy temperature and precipitation on vegetation productivity across agro-pastoral ecotones</h3>
+          <div class="authors"><strong>Wangyipu Li</strong>, Yang Song, Jing Wang</div>
+          <div class="pub-meta"><span>Published in Chinese</span> <a href="https://doi.org/10.11733/j.issn.1007-0435.2022.06.001" target="_blank" rel="noopener">DOI</a>
+            <span class="topics">Vegetation dynamics · Climate impacts</span>
+          </div>
+        </div>
+      </li>
+      <li class="cite" data-role="co">
+        <div class="paper-index"><span class="serial" title="Co-author">#1</span><time>2022</time></div>
+        <div class="paper-body">
+          <div class="venue"><span class="jrnl">Scientia Agricultura Sinica</span></div>
+          <h3 class="paper-title">Simulation of canopy silking dynamic and kernel number of spring maize under drought stress</h3>
+          <div class="authors">Mengqi Wang, Na Mi, Jing Wang, Yushu Zhang, Ruipeng Ji, Nina Chen, Xiaxia Liu, Ying Han, <strong>Wangyipu Li</strong>, Jiaying Zhang</div>
+          <div class="pub-meta"><span>Published in Chinese</span> <a href="https://doi.org/10.3864/j.issn.0578-1752.2022.18.005" target="_blank" rel="noopener">DOI</a>
+            <span class="topics">Crop growth · Water availability</span>
+          </div>
+        </div>
       </li>
     </ol>
-
-    <h3 class="sub-head">As co-author</h3>
-    <ol class="cites">
-      <li class="cite">
-        Song, Y., <span class="me">Li, W.</span>, Yu, X., et al. (2026). China's spring and summer maize growth exhibit differential sensitivities to recent climate change: evidence from satellite observations and machine learning. <span class="jrnl">European Journal of Agronomy</span>, 177, 128106. <a href="https://doi.org/10.1016/j.eja.2026.128106" target="_blank" rel="noopener">DOI</a>
-      </li>
-      <li class="cite">
-        Yao, Z., <span class="me">Li, W.</span>, &amp; Cui, Y. (2024). A_OPTRAM-ET: An automatic optical trapezoid model for evapotranspiration estimation and its global-scale assessments. <span class="jrnl">ISPRS Journal of Photogrammetry and Remote Sensing</span>, 218, 181&ndash;197. <a href="https://doi.org/10.1016/j.isprsjprs.2024.10.019" target="_blank" rel="noopener">DOI</a>
-      </li>
-      <li class="cite">
-        Song, Y., Guo, Y., Li, S., <span class="me">Li, W.</span>, &amp; Jin, X. (2024). Elevated CO<sub>2</sub> concentrations contribute to a closer relationship between vegetation growth and water availability in the Northern Hemisphere mid-latitudes. <span class="jrnl">Environmental Research Letters</span>, 19(8), 084013. <a href="https://doi.org/10.1088/1748-9326/ad5f43" target="_blank" rel="noopener">DOI</a>
-      </li>
-      <li class="cite">
-        Wang, M., Mi, N., Wang, J., Zhang, Y., Ji, R., Chen, N., Liu, X., Han, Y., <span class="me">Li, W.</span>, &amp; Zhang, J. (2022). Simulation of canopy silking dynamic and kernel number of spring maize under drought stress. <span class="jrnl">Scientia Agricultura Sinica</span>. <span class="flag">Published in Chinese</span>
-      </li>
-    </ol>
-  </section>
-
-  <section class="band" id="conference-papers">
-    <div class="band-head"><h2>Conference Papers</h2></div>
-    <p class="empty">No conference papers yet &mdash; conference talks and posters are listed below.</p>
   </section>
 
   <section class="band" id="presentations">
-    <div class="band-head"><h2>Conference Presentations</h2></div>
+    <div class="band-head"><h2>Talks &amp; Posters</h2></div>
 
-    <h3 class="sub-head">Oral</h3>
+    <h3 class="sub-head">Oral Presentations</h3>
 
     <article class="item">
       <div class="item-when">Apr 2025</div>
@@ -186,7 +256,7 @@
       </div>
     </article>
 
-    <h3 class="sub-head">Poster</h3>
+    <h3 class="sub-head">Posters</h3>
 
     <article class="item">
       <div class="item-when">Apr 2024</div>
